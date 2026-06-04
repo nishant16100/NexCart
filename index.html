@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NexCart – Shop Everything, Everywhere</title>
+  <link rel="icon" type="image/svg+xml" href="C:\Users\nisha\Downloads\ChatGPT Image Jun 2, 2026, 12_45_31 AM.png/logo.svg"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <link href="css/style.css" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="container-fluid px-3 d-flex align-items-center justify-content-between">
+    <div class="d-flex align-items-center gap-3">
+      <span><i class="fas fa-phone-alt me-1"></i>1800-NexCart</span>
+      <span class="d-none d-sm-inline" style="color:var(--accent)"><i class="fas fa-bolt me-1"></i>Up to 70% OFF on Electronics!</span>
+    </div>
+    <div class="d-flex align-items-center gap-3">
+      <a href="login.html"><i class="fas fa-user me-1"></i>Login</a>
+      <a href="signup.html"><i class="fas fa-user-plus me-1"></i>Sign Up</a>
+      <a href="admin.html" class="d-none d-md-inline"><i class="fas fa-store me-1"></i>Sell</a>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="nexnav">
+  <div class="container-fluid px-3 d-flex align-items-center gap-2">
+
+    <!-- Logo -->
+    <a class="nex-logo flex-shrink-0" href="index.html">
+      <img src="images/NexCart.png" alt="NexCart Logo">
+    </a>
+
+    <!-- Location (desktop) -->
+    <div class="d-none d-lg-flex flex-column flex-shrink-0 ms-1" style="line-height:1.2">
+      <span style="font-size:.62rem;color:#aaa;text-transform:uppercase;letter-spacing:.4px"><i class="fas fa-map-marker-alt me-1"></i>Deliver to</span>
+      <span style="font-size:.82rem;color:#fff;font-weight:700">Select Location</span>
+    </div>
+
+    <!-- Search -->
+    <div class="search-wrap flex-grow-1 mx-2">
+      <select class="d-none d-md-block">
+        <option>All</option><option>Electronics</option><option>Fashion</option>
+        <option>Home</option><option>Sports</option><option>Beauty</option>
+        <option>Books</option><option>Grocery</option>
+      </select>
+      <input type="text" id="searchInp" placeholder="Search products, brands and more…"/>
+      <button onclick="doSearch()"><i class="fas fa-search"></i></button>
+    </div>
+
+    <!-- Nav icons — always visible -->
+    <div class="nav-icons">
+      <a href="login.html" class="nicon">
+        <i class="fas fa-user"></i><span>Account</span>
+      </a>
+      <a href="wishlist.html" class="nicon">
+        <i class="fas fa-heart"></i><span>Wishlist</span>
+      </a>
+      <a href="cart.html" class="nicon position-relative">
+        <i class="fas fa-shopping-cart"></i><span>Cart</span>
+        <span class="cart-badge" id="cartCount">0</span>
+      </a>
+      <button class="hamburger" onclick="toggleMenu()">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile dropdown menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="login.html"><i class="fas fa-user"></i>Login / Register</a>
+    <a href="wishlist.html"><i class="fas fa-heart"></i>My Wishlist</a>
+    <a href="cart.html"><i class="fas fa-shopping-cart"></i>My Cart</a>
+    <a href="orders.html"><i class="fas fa-box"></i>My Orders</a>
+    <a href="admin.html"><i class="fas fa-store"></i>Admin Panel</a>
+  </div>
+</nav>
+
+<!-- CATEGORY NAV -->
+<div class="cat-nav">
+  <div class="cat-nav-inner px-2">
+    <a href="#" class="cat-link active" onclick="filterCat('all',this)"><i class="fas fa-th-large"></i>All</a>
+    <a href="#" class="cat-link" onclick="filterCat('electronics',this)"><i class="fas fa-laptop"></i>Electronics</a>
+    <a href="#" class="cat-link" onclick="filterCat('fashion',this)"><i class="fas fa-tshirt"></i>Fashion</a>
+    <a href="#" class="cat-link" onclick="filterCat('home',this)"><i class="fas fa-couch"></i>Home &amp; Living</a>
+    <a href="#" class="cat-link" onclick="filterCat('sports',this)"><i class="fas fa-dumbbell"></i>Sports</a>
+    <a href="#" class="cat-link" onclick="filterCat('beauty',this)"><i class="fas fa-spa"></i>Beauty</a>
+    <a href="#" class="cat-link" onclick="filterCat('books',this)"><i class="fas fa-book"></i>Books</a>
+    <a href="#" class="cat-link" onclick="filterCat('grocery',this)"><i class="fas fa-shopping-basket"></i>Grocery</a>
+    <a href="#" class="cat-link hot"><i class="fas fa-bolt"></i>Today's Deals</a>
+  </div>
+</div>
+
+<!-- HERO CAROUSEL -->
+<div id="heroCarousel" class="carousel slide hero-carousel" data-bs-ride="carousel" data-bs-interval="4500">
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+  </div>
+  <div class="carousel-inner">
+    <div class="carousel-item active hero-slide hs-1">
+      <div class="hs-deco"></div><div class="hs-deco2"></div>
+      <div class="hero-content">
+        <p class="hero-eyebrow">Limited Time Offer</p>
+        <h1 class="hero-h1">Mega Electronics<br/><span>Sale Is Live</span></h1>
+        <p class="hero-sub">Up to <strong>70% OFF</strong> on Laptops, Phones &amp; more</p>
+        <a href="#products" class="hero-btn" onclick="filterCat('electronics',null)">
+          Shop Now <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+    <div class="carousel-item hero-slide hs-2">
+      <div class="hs-deco"></div><div class="hs-deco2"></div>
+      <div class="hero-content">
+        <p class="hero-eyebrow">New Arrivals</p>
+        <h1 class="hero-h1">Fashion<br/><span>Week Picks</span></h1>
+        <p class="hero-sub">Trending styles — <strong>Flat 50% off</strong> on top brands</p>
+        <a href="#products" class="hero-btn" onclick="filterCat('fashion',null)">
+          Explore <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+    <div class="carousel-item hero-slide hs-3">
+      <div class="hs-deco"></div><div class="hs-deco2"></div>
+      <div class="hero-content">
+        <p class="hero-eyebrow">Festive Season</p>
+        <h1 class="hero-h1">Home &amp;<br/><span>Living Sale</span></h1>
+        <p class="hero-sub">Refresh your space — deals starting <strong>₹199</strong></p>
+        <a href="#products" class="hero-btn" onclick="filterCat('home',null)">
+          Discover <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+  <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+</div>
+
+<!-- QUICK CATEGORY ICONS -->
+<section class="quick-cats">
+  <div class="container-fluid px-3">
+    <div class="row g-2 justify-content-center">
+      <div class="col-4 col-sm-2"><div class="qcat" onclick="filterCat('electronics',null)"><div class="qcat-circle"><i class="fas fa-mobile-alt"></i></div><span>Mobiles</span></div></div>
+      <div class="col-4 col-sm-2"><div class="qcat" onclick="filterCat('electronics',null)"><div class="qcat-circle"><i class="fas fa-laptop"></i></div><span>Laptops</span></div></div>
+      <div class="col-4 col-sm-2"><div class="qcat" onclick="filterCat('fashion',null)"><div class="qcat-circle"><i class="fas fa-tshirt"></i></div><span>Men's Fashion</span></div></div>
+      <div class="col-4 col-sm-2"><div class="qcat" onclick="filterCat('fashion',null)"><div class="qcat-circle"><i class="fas fa-female"></i></div><span>Women's</span></div></div>
+      <div class="col-4 col-sm-2"><div class="qcat" onclick="filterCat('home',null)"><div class="qcat-circle"><i class="fas fa-blender"></i></div><span>Appliances</span></div></div>
+      <div class="col-4 col-sm-2"><div class="qcat" onclick="filterCat('beauty',null)"><div class="qcat-circle"><i class="fas fa-spa"></i></div><span>Beauty</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DEAL BANNERS -->
+<section class="deal-strip">
+  <div class="container-fluid px-3">
+    <div class="row g-3">
+      <div class="col-12 col-md-4">
+        <div class="deal-card dc1">
+          <p class="deal-tag"><i class="fas fa-bolt me-1"></i>Flash Deal</p>
+          <h3>Up to 80% OFF<br/>on Headphones</h3>
+          <a href="#products" onclick="filterCat('electronics',null)">Shop Now →</a>
+        </div>
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="deal-card dc2">
+          <p class="deal-tag"><i class="fas fa-star me-1"></i>New Arrivals</p>
+          <h3>Smart Watches<br/>from ₹1,999</h3>
+          <a href="#products" onclick="filterCat('electronics',null)">Explore →</a>
+        </div>
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="deal-card dc3">
+          <p class="deal-tag"><i class="fas fa-tag me-1"></i>Clearance</p>
+          <h3>Books &amp; Stationery<br/>Flat ₹99 Store</h3>
+          <a href="#products" onclick="filterCat('books',null)">Buy Now →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS SECTION -->
+<section class="py-5" id="products">
+  <div class="container-fluid px-3">
+
+    <!-- Header + Filters -->
+    <div class="d-flex flex-wrap align-items-start align-items-md-center justify-content-between gap-3 mb-4">
+      <div>
+        <h2 class="sec-title">Featured Products</h2>
+        <p class="sec-sub">Handpicked deals just for you</p>
+      </div>
+      <div class="d-flex gap-2 flex-wrap">
+        <select class="filter-sel" id="sortSel" onchange="doSort()">
+          <option value="default">Sort: Featured</option>
+          <option value="priceLow">Price: Low to High</option>
+          <option value="priceHigh">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+          <option value="reviews">Most Reviewed</option>
+        </select>
+        <select class="filter-sel" id="priceSel" onchange="doPrice()">
+          <option value="all">All Prices</option>
+          <option value="0-500">Under ₹500</option>
+          <option value="500-2000">₹500 – ₹2,000</option>
+          <option value="2000-10000">₹2,000 – ₹10,000</option>
+          <option value="10000-999999">Above ₹10,000</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- No results -->
+    <div id="noResults" class="d-none text-center py-5">
+      <i class="fas fa-search fa-3x mb-3" style="color:#ccc"></i>
+      <h5>No products found</h5>
+      <p class="text-muted">Try a different search or category</p>
+    </div>
+
+    <!-- Product grid -->
+    <div class="row" id="prodGrid"></div>
+
+    <div class="text-center mt-2">
+      <button class="load-more" id="loadMoreBtn" onclick="loadMore()" style="display:none">
+        Load More <i class="fas fa-chevron-down ms-2"></i>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BADGES -->
+<section class="trust-sec">
+  <div class="container-fluid px-3">
+    <div class="row">
+      <div class="col-6 col-md-3"><div class="trust-item"><i class="fas fa-shipping-fast"></i><h6>Free Delivery</h6><p>On orders above ₹499</p></div></div>
+      <div class="col-6 col-md-3"><div class="trust-item"><i class="fas fa-undo-alt"></i><h6>Easy Returns</h6><p>7-day hassle-free return</p></div></div>
+      <div class="col-6 col-md-3"><div class="trust-item"><i class="fas fa-lock"></i><h6>Secure Payments</h6><p>100% safe &amp; encrypted</p></div></div>
+      <div class="col-6 col-md-3"><div class="trust-item"><i class="fas fa-headset"></i><h6>24/7 Support</h6><p>Dedicated customer care</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="nl-sec">
+  <div class="container-fluid px-3">
+    <div class="row align-items-center g-4">
+      <div class="col-12 col-md-6">
+        <h3>Get Exclusive Deals in Your Inbox</h3>
+        <p>Subscribe and never miss a sale. No spam, ever.</p>
+      </div>
+      <div class="col-12 col-md-6">
+        <div class="nl-form">
+          <input type="email" placeholder="Enter your email…"/>
+          <button onclick="this.textContent='✓ Done!'">Subscribe</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+ <div class="footer-logo">
+    <img src="c:\Users\nisha\Downloads\ChatGPT Image Jun 2, 2026, 12_45_31 AM.png" alt="NexCart Logo">
+    
+</div>
+<footer class="footer">
+  <div class="container-fluid px-3">
+    <div class="row g-4 py-5">
+      <div class="col-12 col-md-3">
+        <div class="footer-logo">
+    <img src="images/NexCart.png" alt="NexCart Logo">
+</div>
+        <p class="footer-desc">India's next-gen shopping destination. Millions of products, unbeatable prices, lightning-fast delivery.</p>
+        <div class="social-row">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-md-2">
+        <p class="footer-heading">Help</p>
+        <ul class="footer-links">
+          <li><a href="#">Payments</a></li>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-2">
+        <p class="footer-heading">Company</p>
+        <ul class="footer-links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-2">
+        <p class="footer-heading">Policy</p>
+        <ul class="footer-links">
+          <li><a href="#">Return Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-3">
+        <p class="footer-heading">Download App</p>
+        <a href="#" class="app-btn"><i class="fab fa-google-play me-2"></i>Google Play</a>
+        <a href="#" class="app-btn"><i class="fab fa-apple me-2"></i>App Store</a>
+        <p class="footer-heading mt-3">We Accept</p>
+        <div class="pay-icons">
+          <i class="fab fa-cc-visa"></i><i class="fab fa-cc-mastercard"></i>
+          <i class="fab fa-cc-paypal"></i><i class="fab fa-cc-amex"></i>
+        </div>
+      </div>
+    </div>
+    <hr class="footer-hr"/>
+    <div class="footer-bottom d-flex flex-wrap justify-content-between gap-2">
+      <span>© 2025 NexCart Technologies Pvt. Ltd. All rights reserved.</span>
+      <span>Web Technology Project — 3rd Year B.Tech</span>
+    </div>
+  </div>
+</footer>    
+
+<!-- TOAST -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:9999">
+  <div id="toast" class="toast align-items-center text-white border-0" role="alert">
+    <div class="d-flex">
+      <div class="toast-body" id="toastMsg">Done!</div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="product.js"></script>
+<script src="cart.js"></script>
+<script src="main.js"></script>
+
+</body>
+</html>

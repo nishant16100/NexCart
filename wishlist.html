@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <img src="../images/NexCart.png"
+     alt="NexCart Logo"
+     style="height:60px;width:auto;">
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Wishlist – NexCart</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+  <link href="style.css" rel="stylesheet"/>
+</head>
+<body>
+<nav class="nexnav py-2">
+  <div class="container-fluid px-4 d-flex align-items-center justify-content-between">
+    <a class="nex-logo" href="index.html">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" width="40" height="40"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#ff6900"/><stop offset="100%" style="stop-color:#febd69"/></linearGradient></defs><rect x="1" y="1" width="50" height="50" rx="12" fill="url(#g)"/><path d="M11 18h5l6 16h13l4-11H20" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="37" r="2.5" fill="#fff"/><circle cx="36" cy="37" r="2.5" fill="#fff"/></svg>
+      <div class="logo-text-wrap ms-1"><span class="logo-nex">Nex</span><span class="logo-cart">Cart</span><span class="logo-dot">.</span></div>
+    </a>
+    <div class="d-flex align-items-center gap-3">
+      <a href="index.html" class="nav-icon-btn"><i class="fas fa-home"></i><span>Home</span></a>
+      <a href="cart.html" class="nav-icon-btn position-relative"><i class="fas fa-shopping-cart"></i><span>Cart</span><span class="cart-badge" id="cartCount">0</span></a>
+    </div>
+  </div>
+</nav>
+<div class="page-header">
+  <div class="container-fluid px-4"><h4><i class="fas fa-heart me-2" style="color:var(--primary)"></i>My Wishlist</h4></div>
+</div>
+<section style="padding:28px 0;min-height:60vh">
+  <div class="container-fluid px-4" id="wishContent"></div>
+</section>
+<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:9999">
+  <div id="cartToast" class="toast align-items-center text-white border-0">
+    <div class="d-flex"><div class="toast-body" id="toastMsg"></div>
+    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="products.js"></script>
+<script src="cart.js"></script>
+<script>
+const CATS = {electronics:['#0d1b2a','#4fc3f7'],fashion:['#0d47a1','#bbdefb'],home:['#263238','#cfd8dc'],sports:['#1b5e20','#a5d6a7'],beauty:['#880e4f','#f8bbd0'],books:['#bf360c','#ffe0b2'],grocery:['#1b5e20','#dcedc8']};
+function makeSVG(p){
+  const [bg,ac]=CATS[p.category]||['#1a1a2e','#febd69'];
+  const l=p.name[0].toUpperCase();
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200"><rect width="300" height="200" fill="${bg}"/><circle cx="240" cy="40" r="60" fill="${ac}" fill-opacity="0.08"/><circle cx="150" cy="90" r="55" fill="${ac}" fill-opacity="0.13"/><circle cx="150" cy="90" r="38" fill="${ac}" fill-opacity="0.2"/><text x="150" y="105" font-family="Arial Black,Arial" font-size="48" font-weight="900" fill="${ac}" fill-opacity="0.85" text-anchor="middle">${l}</text><rect x="0" y="148" width="300" height="52" fill="${bg}ee"/><text x="150" y="185" font-family="Arial Black,Arial" font-size="13" font-weight="900" fill="${ac}" fill-opacity="0.9" text-anchor="middle">${p.name.substring(0,22)}</text></svg>`;
+  return 'data:image/svg+xml,'+encodeURIComponent(svg);
+}
+function renderWishlist(){
+  const ids=getWishlist();
+  const c=document.getElementById('wishContent');
+  if(!ids.length){
+    c.innerHTML=`<div class="text-center py-5"><i class="fas fa-heart fa-4x mb-4" style="color:#eee"></i><h4>Wishlist is empty</h4><p class="text-muted mb-4">Save items you love!</p><a href="../index.html" class="btn-checkout" style="display:inline-block;width:auto;padding:12px 32px;text-decoration:none">Explore Products</a></div>`;
+    return;
+  }
+  const products=ALL_PRODUCTS.filter(p=>ids.includes(p.id));
+  c.innerHTML=`<div class="d-flex justify-content-between align-items-center mb-4">
+    <h5 class="mb-0 fw-800">${ids.length} Saved Item${ids.length>1?'s':''}</h5>
+    <button class="btn btn-sm btn-outline-secondary" onclick="clearWL()"><i class="fas fa-trash me-1"></i>Clear All</button>
+  </div>
+  <div class="row g-4">
+    ${products.map(p=>{
+      const disc=Math.round((p.originalPrice-p.price)/p.originalPrice*100);
+      return `<div class="col-6 col-md-4 col-lg-3">
+        <div class="product-card">
+          ${p.badge?`<span class="product-badge ${p.badgeType}">${p.badge}</span>`:''}
+          <button class="wish-btn wishlisted" onclick="removeWish(${p.id})"><i class="fas fa-heart"></i></button>
+          <div class="product-img-wrap"><img src="${makeSVG(p)}" alt="${p.name}"/></div>
+          <div class="product-body">
+            <p class="product-brand">${p.brand}</p>
+            <p class="product-name">${p.name}</p>
+            <div class="star-row">
+              <span class="rating-val">${p.rating} ★</span>
+              <span class="rating-count">(${p.reviews.toLocaleString()})</span>
+            </div>
+            <div class="price-row mb-2">
+              <span class="price-now">₹${p.price.toLocaleString('en-IN')}</span>
+              <span class="price-was">₹${p.originalPrice.toLocaleString('en-IN')}</span>
+              <span class="price-off">${disc}% off</span>
+            </div>
+            <button class="btn-cart w-100" onclick="moveToCart(${p.id})">
+              <i class="fas fa-cart-plus me-1"></i>Move to Cart
+            </button>
+          </div>
+        </div>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+function removeWish(id){let w=getWishlist().filter(x=>x!==id);saveWishlist(w);showToast('Removed from wishlist');renderWishlist();}
+function moveToCart(id){addToCart(id);let w=getWishlist().filter(x=>x!==id);saveWishlist(w);renderWishlist();}
+function clearWL(){if(confirm('Clear wishlist?')){localStorage.removeItem('nc_wish');renderWishlist();}}
+document.addEventListener('DOMContentLoaded',()=>{renderWishlist();updateCartBadge();});
+</script>
+</body></html>
